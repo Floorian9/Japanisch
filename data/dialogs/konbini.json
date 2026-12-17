@@ -1,0 +1,14 @@
+{"d":[
+{"id":"d001","s":"konbini","t":"An der Kasse im Konbini","r":{"A":"Kassierer/in","B":"du"},
+ "l":[["A","いらっしゃいませ。","Willkommen!"],
+  ["A","お{弁当|べんとう}、{温|あたた}めますか？","Soll ich das Bento aufwärmen?"],
+  ["B","はい、お{願|ねが}いします。","Ja, bitte."],
+  ["A","{袋|ふくろ}{は|わ}いりますか？","Brauchen Sie eine Tüte?"],
+  ["B","いいえ、{大丈夫|だいじょうぶ}です。","Nein, danke."],
+  ["A","{五百円|ごひゃくえん}です。","Das macht 500 Yen."],
+  ["B","はい、どうぞ。","Bitte sehr. (beim Bezahlen)"],
+  ["A","ありがとうございました。","Vielen Dank!"]],
+ "n":["大丈夫です = höfliches „Nein, danke“","〜ますか？ = höfliche Frage; die Antwort „はい／いいえ“ genügt"],
+ "c":[[4,"umgangssprachlich: いらない／いいよ"]],
+ "k":"Im Konbini wird fast immer gefragt, ob das Essen aufgewärmt werden soll und ob du eine Tüte brauchst (meist kostenpflichtig).","u":0}
+]}

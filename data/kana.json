@@ -1,0 +1,78 @@
+{"v":1,
+"f":["hira","romaji","merk-hira","merk-kata"],
+"g":[
+{"id":"a","t":"Vokale","k":"v","i":"Die fünf Vokale: a i u e o. Immer kurz und klar sprechen, ohne Gleiten (kein „ei“ oder „au“). う ohne Lippenrundung.","c":[
+["あ","a","Anker mit Seil: A wie Anker","Eine Axt mit Stiel: A wie Axt"],
+["い","i","Zwei Striche nebeneinander: i-i","Ein schräger und ein senkrechter Strich: i wie Igel"],
+["う","u","Kopf mit Haube: u wie Uhu","Ein Uhu mit Hut: u"],
+["え","e","Ein Vogel mit langem Hals: e wie Emu","Ein Eisenträger: e wie Eisen"],
+["お","o","Eine Schleife wie ein Ohr: o","Ein Kreuz mit Haken: o wie Ohr"]]},
+{"id":"k","t":"K-Reihe","k":"v","i":"k + Vokal. Wie im Deutschen, aber ohne Hauchlaut danach.","c":[
+["か","ka","Ein Kanu mit Segel: ka","Wie 力 „Kraft“: ka wie Kante"],
+["き","ki","Ein Schlüssel (engl. key): ki","Ein Schlüssel mit zwei Zinken: ki"],
+["く","ku","Ein Schnabel: ku wie Kuckuck","Ein Haken wie ein Kranhals: ku"],
+["け","ke","Ein Kegel mit Stab: ke","Wie ein Kegel: ke"],
+["こ","ko","Zwei Kojen übereinander: ko","Eine Ecke (engl. corner): ko"]]},
+{"id":"s","t":"S-Reihe","k":"v","i":"し wird „shi“ gesprochen (wie „sch“ + i). す = su, das u ist sehr kurz.","c":[
+["さ","sa","Ein Sattel auf dem Pferd: sa","Ein Salatschälchen mit Kreuz: sa"],
+["し","shi","Ein Haken wie ein Skistock: shi (Schi)","Drei Striche wie ein lächelndes Gesicht: shi"],
+["す","su","Schleife mit Schweif: su wie Sushi","Eine Schlange: ssu"],
+["せ","se","Ein Segler mit Mast: se","Ein Segel nach rechts: se"],
+["そ","so","Ein Zickzack-Sonnenstrahl: so","Zwei Striche von oben nach unten: so (ン: von unten)"]]},
+{"id":"t","t":"T-Reihe","k":"v","i":"ち = chi (wie „tschi“), つ = tsu (wie „z“ in Zeit + u). Nicht „ti“ und „tu“!","c":[
+["た","ta","Wie das lateinische „ta“: ta","Eine Tasse mit Henkel: ta"],
+["ち","chi","Eine 5 mit Haken: chi wie Chili","Wie 千 „tausend“: chi"],
+["つ","tsu","Eine Welle: tsu wie Tsunami","Wie シ, aber Striche stehen senkrecht: tsu"],
+["て","te","Wie 手 „Hand“: te","Ein Telefonmast: te"],
+["と","to","Ein Zeh mit Nagel: to (engl. toe)","Ein Totempfahl: to"]]},
+{"id":"n","t":"N-Reihe","k":"v","i":"n + Vokal. Zungenspitze hinter die oberen Zähne.","c":[
+["な","na","Eine Nonne mit Kreuz: na","Ein Nagel: na"],
+["に","ni","Ein Knie (engl. knee) mit zwei Linien: ni","Zwei Striche = 二 „zwei“: ni"],
+["ぬ","nu","Eine Nudel im Knoten: nu","Ein Nusszweig mit Schlinge: nu"],
+["ね","ne","Eine Katze (neko) mit Schwanz: ne","Ein Netz: ne"],
+["の","no","Eine Spirale: no (engl. „no“)","Ein einziger schräger Strich: no"]]},
+{"id":"h","t":"H-Reihe","k":"v","i":"ふ = fu (zwischen f und h, Lippen locker). ひ = hi mit „ich“-Laut. Als Partikel: は = wa, へ = e.","c":[
+["は","ha","Zwei Pfosten mit Dach: ha wie Haus","Ein Hut: ha"],
+["ひ","hi","Ein lächelnder Mund: hi-hi","Ein Haken nach hinten: hi"],
+["ふ","fu","Der Fuji mit Wolken: fu","Ein Fuß-Winkel: fu"],
+["へ","he","Ein Hügel: he","Fast gleich wie へ: he"],
+["ほ","ho","Ein Haus mit Dach und Hof: ho","Ein Holzkreuz: ho"]]},
+{"id":"m","t":"M-Reihe","k":"v","i":"m + Vokal.","c":[
+["ま","ma","Mama mit Schleife: ma","Eine Mauerecke: ma"],
+["み","mi","Wie eine 3 mit Schleife: mi (三)","Drei Striche = 三 „drei“: mi"],
+["む","mu","Eine Kuh macht „muh“: mu","Eine Mütze mit Spitze: mu"],
+["め","me","Wie 目 „Auge“: me","Gekreuzte Messer: me"],
+["も","mo","Haken mit zwei Querstrichen: mo wie „more“","Ein Mond mit Strichen: mo"]]},
+{"id":"y","t":"Y-Reihe","k":"v","i":"Nur drei Zeichen: ya, yu, yo. (ye und yi gibt es nicht.)","c":[
+["や","ya","Ein Yak mit Hörnern: ya","Eine Yacht mit Segel: ya"],
+["ゆ","yu","Ein Fisch mit Schlinge: yu","Ein eckiges U mit Strich: yu"],
+["よ","yo","Eine Yoga-Pose: yo","Drei Streifen wie ein Joch: yo"]]},
+{"id":"r","t":"R-Reihe","k":"v","i":"Das japanische r klingt zwischen r und l: Die Zungenspitze tippt kurz hinter die oberen Zähne.","c":[
+["ら","ra","Eine kleine Rakete: ra","Eine Rampe: ra"],
+["り","ri","Zwei Halme wie Reet: ri","Zwei Rohre, rechts länger: ri"],
+["る","ru","Eine Rutsche mit Schleife: ru","Zwei Beine beim Rennen: ru"],
+["れ","re","Ein Reh mit Schwanz: re","Ein einzelner Haken: re"],
+["ろ","ro","Wie る, aber offen: ro wie Rose","Ein Viereck: ro wie Raum"]]},
+{"id":"w","t":"W-Reihe und ん","k":"v","i":"を wird „o“ gesprochen und kommt nur als Partikel vor. ん ist ein eigener Nasal-Laut und steht nie am Wortanfang.","c":[
+["わ","wa","Ein Wal mit Flosse: wa","Wie ウ ohne Hut: wa"],
+["を","o","Wird „o“ gesprochen, nur als Partikel (wo)","Wird „o“ gesprochen, kaum benutzt"],
+["ん","n","Ein Schnörkel wie ein „n“","Ein n mit Schweif; Striche kommen von unten (ソ: von oben)"]]},
+{"id":"g","t":"G-Reihe (Dakuten)","k":"d","i":"Zwei Striche (゛, Dakuten) machen den Laut stimmhaft: k → g. が = か + ゛.","c":[
+["が","ga"],["ぎ","gi"],["ぐ","gu"],["げ","ge"],["ご","go"]]},
+{"id":"z","t":"Z-Reihe (Dakuten)","k":"d","i":"s → z. じ = ji (wie dsch). Zwei Zeichen klingen gleich: じ/ぢ = ji, ず/づ = zu. ぢ und づ sind selten.","c":[
+["ざ","za"],["じ","ji"],["ず","zu"],["ぜ","ze"],["ぞ","zo"]]},
+{"id":"d","t":"D-Reihe (Dakuten)","k":"d","i":"t → d. ぢ klingt wie じ, づ wie ず und sie sind selten. Im Quiz wird dafür nur „Zeichen → Laut“ gefragt.","c":[
+["だ","da"],["ぢ","ji"],["づ","zu"],["で","de"],["ど","do"]]},
+{"id":"b","t":"B-Reihe (Dakuten)","k":"d","i":"h → b.","c":[
+["ば","ba"],["び","bi"],["ぶ","bu"],["べ","be"],["ぼ","bo"]]},
+{"id":"p","t":"P-Reihe (Handakuten)","k":"d","i":"Ein kleiner Kreis (゜, Handakuten) macht aus h ein p.","c":[
+["ぱ","pa"],["ぴ","pi"],["ぷ","pu"],["ぺ","pe"],["ぽ","po"]]},
+{"id":"c1","t":"Kombinationen 1","k":"c","i":"Ein kleines や/ゆ/よ verschmilzt mit dem Zeichen davor zu einer Silbe: き + ゃ = kya (nicht „ki-ya“).","c":[
+["きゃ","kya"],["きゅ","kyu"],["きょ","kyo"],["しゃ","sha"],["しゅ","shu"],["しょ","sho"],["ちゃ","cha"],["ちゅ","chu"],["ちょ","cho"]]},
+{"id":"c2","t":"Kombinationen 2","k":"c","i":"Gleiches Prinzip mit n, h, m und r.","c":[
+["にゃ","nya"],["にゅ","nyu"],["にょ","nyo"],["ひゃ","hya"],["ひゅ","hyu"],["ひょ","hyo"],["みゃ","mya"],["みゅ","myu"],["みょ","myo"],["りゃ","rya"],["りゅ","ryu"],["りょ","ryo"]]},
+{"id":"c3","t":"Kombinationen 3","k":"c","i":"Kombinationen mit Dakuten und Handakuten. じゃ/じゅ/じょ = ja/ju/jo.","c":[
+["ぎゃ","gya"],["ぎゅ","gyu"],["ぎょ","gyo"],["じゃ","ja"],["じゅ","ju"],["じょ","jo"],["びゃ","bya"],["びゅ","byu"],["びょ","byo"],["ぴゃ","pya"],["ぴゅ","pyu"],["ぴょ","pyo"]]},
+{"id":"x","t":"Fremdwort-Silben","k":"x","only":"k","i":"Nur in Katakana, für Laute aus anderen Sprachen: パーティー (Party), ファイル (Datei), ウィーン (Wien).","c":[
+["ティ","ti"],["ディ","di"],["ファ","fa"],["フィ","fi"],["フェ","fe"],["フォ","fo"],["ウィ","wi"],["ウェ","we"],["ウォ","wo"],["シェ","she"],["ジェ","je"],["チェ","che"],["ヴ","vu"]]}
+]}
