@@ -2,7 +2,8 @@ import { h, jp, prefs, setPref, toast } from '../ui.js';
 import { canListen, micPanel, ERR } from '../speech.js';
 import { exportBackup, importBackup } from '../db.js';
 import { refreshCtx, session } from '../plan.js';
-import { item, splitId } from '../content.js';
+import { item, splitId, loadAll } from '../content.js';
+import { hira2kata } from '../ja.js';
 import { getTts, setTts, MODELS, speak, estimate, preload, cacheStats, clearCache, listVoices } from '../tts.js';
 import { CONFIG } from '../../config.js';
 
@@ -50,6 +51,41 @@ function textsOf(cards) {
   return out;
 }
 
+/** Kanji-Beispielwörter wie in views/kanji.js: "{駅員|えきいん} Bahnhofspersonal、…" → [[Wort, Deutsch]] */
+const kanjiWords = (bsp) => (bsp || '').split('、').map((s) => s.trim()).filter(Boolean)
+  .map((s) => { const i = s.indexOf(' '); return i < 0 ? [s, ''] : [s.slice(0, i), s.slice(i + 1)]; });
+
+/** Alle Texte des Kurses, so wie die Ansichten sie abspielen (gleicher Text → gleicher Cache-Eintrag). */
+async function courseTexts() {
+  const out = [];
+  for (const { items } of await loadAll()) for (const it of items) {
+    if (it.ty === 'vocab') out.push(it.jp, it.ex);
+    else if (it.ty === 'drill') out.push(it.p, ...(it.a || []));
+    else if (it.ty === 'kanji') out.push(...kanjiWords(it.bsp).map(([w]) => w));
+    else if (it.ty === 'dialog') out.push(...(it.l || []).map((l) => l[1]));
+    else if (it.ty === 'grammar') {
+      out.push(...(it.x || []).map((x) => x[0]));
+      for (const q of it.q || []) {
+        if (q[0] === 'c') out.push(q[1].replace('＿', q[2][q[3]]));
+        else if (q[0] === 'o') out.push(q[1].join(''));
+      }
+    }
+  }
+  try {
+    const kana = await (await fetch('data/kana.json')).json();
+    for (const g of kana.g || []) for (const [hi] of g.c || []) {
+      if (g.only !== 'k') out.push(hi);
+      if (g.only !== 'h') out.push(hira2kata(hi));
+    }
+  } catch {}
+  try {
+    let mp = await (await fetch('data/minpairs.json')).json();
+    if (!Array.isArray(mp)) mp = mp.d || [];
+    for (const p of mp) out.push(p[0], p[1]);
+  } catch {}
+  return out.filter(Boolean);
+}
+
 async function ttsSection() {
   const c = await getTts();
   const status = h('p', { class: 'muted small' });
@@ -80,25 +116,36 @@ async function ttsSection() {
   };
   const test = async () => { await speak('{日本語|にほんご}を{勉強|べんきょう}します。'); refresh(); };
 
-  let ctl = null;
-  const pre = async () => {
-    if (ctl) { ctl.abort(); return; }
+  // Vorladen: heute (Karten der Tagessitzung) oder ganzer Kurs. Nur Fehlendes kostet Credits → jederzeit fortsetzbar.
+  let ctl = null, lock = null;
+  const credits = (n) => (c.model.includes('flash') ? Math.ceil(n / 2) : n).toLocaleString('de-DE');
+  const pre = (btn, label, getTexts, what) => async () => {
+    if (ctl) { if (btn.dataset.run) ctl.abort(); return; }
     if (!c.apiKey || !c.voiceId) return toast('Key und Stimme fehlen');
-    const texts = textsOf(await session('daily'));
+    btn.textContent = 'Zähle …';
+    const texts = await getTexts();
     const e = await estimate(texts);
-    if (!e.todo) return toast(`Alles schon im Cache (${e.n} Texte)`);
-    if (!confirm(`${e.todo} neue Texte, ${e.chars} Zeichen (≈ ${e.chars} Credits bei Multilingual/v3, halb so viele bei Flash). Jetzt laden?`)) return;
+    btn.textContent = label;
+    if (!e.todo) return toast(`Alles schon gespeichert (${e.n} Texte)`);
+    if (!confirm(`${what}: ${e.todo} von ${e.n} Texten fehlen noch, ${e.chars.toLocaleString('de-DE')} Zeichen ≈ ${credits(e.chars)} Credits.\n`
+      + 'Stimme und Modell danach nicht mehr wechseln, sonst wird neu erzeugt. Bildschirm bleibt an; Abbrechen und später Fortsetzen ist kostenlos. Jetzt laden?')) return;
     ctl = new AbortController();
-    btnPre.textContent = 'Abbrechen';
-    bar.hidden = false;
+    btn.dataset.run = '1';
+    btn.textContent = 'Abbrechen';
+    bar.hidden = false; bar.value = 0;
+    try { lock = await navigator.wakeLock?.request('screen'); } catch {}
     try {
-      await preload(texts, (d, t) => { bar.value = d / t; }, ctl.signal);
-      toast('Vorladen fertig');
+      const r = await preload(texts, (d, t, f) => { bar.value = d / t; status.textContent = `Lade … ${d} / ${t}` + (f ? ` (${f} Fehler)` : ''); }, ctl.signal);
+      toast(ctl.signal.aborted ? 'Vorladen angehalten – später fortsetzen' : r.failed ? `Fertig, ${r.failed} Texte fehlgeschlagen – nochmal starten` : 'Vorladen fertig');
     } catch (err) { toast('Vorladen abgebrochen: ' + err.message); }
-    ctl = null; bar.hidden = true; btnPre.textContent = 'Heutige Karten vorladen';
+    lock?.release().catch(() => {}); lock = null;
+    ctl = null; delete btn.dataset.run; bar.hidden = true; btn.textContent = label;
     refresh();
   };
-  const btnPre = h('button', { class: 'btn', onclick: pre }, 'Heutige Karten vorladen');
+  const btnPre = h('button', { class: 'btn' }, 'Heutige Karten vorladen');
+  btnPre.onclick = pre(btnPre, 'Heutige Karten vorladen', async () => textsOf(await session('daily')), 'Heutige Karten');
+  const btnAll = h('button', { class: 'btn' }, 'Ganzen Kurs vorladen');
+  btnAll.onclick = pre(btnAll, 'Ganzen Kurs vorladen', courseTexts, 'Ganzer Kurs');
 
   return [
     h('h3', {}, 'Sprachausgabe'),
@@ -109,7 +156,8 @@ async function ttsSection() {
       h('div', { class: 'row' },
         h('button', { class: 'btn', onclick: loadVoices }, 'Stimmen laden'),
         h('button', { class: 'btn', onclick: test }, 'Testen')),
-      h('div', { class: 'row' }, btnPre,
+      h('div', { class: 'row' }, btnPre, btnAll),
+      h('div', { class: 'row' },
         h('button', { class: 'btn', onclick: async () => { if (confirm('Gespeicherte Audio-Clips löschen? Neues Abspielen kostet wieder Credits.')) { await clearCache(); refresh(); } } }, 'Cache leeren')),
       bar, status),
     h('p', { class: 'muted small' }, 'Der Key bleibt nur auf diesem Gerät (IndexedDB, nicht im Backup). Am besten einen eigenen Key nur mit Text-to-Speech-Recht und Credit-Limit anlegen. Jeder Text wird nur einmal erzeugt und dann aus dem Cache gespielt; „Langsam“ nutzt dieselbe Aufnahme.'),

@@ -153,18 +153,38 @@ export async function estimate(markups) {
   return { n: texts.length, todo, chars };
 }
 
-/** Lädt fehlende Texte nacheinander. onProgress(done, total). Bricht über signal.aborted ab. */
-export async function preload(markups, onProgress, signal) {
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+/** Lädt fehlende Texte mit `par` parallelen Anfragen. onProgress(done, total, failed).
+ *  429/5xx → kurz warten und bis zu 4× wiederholen. 401/403 (Key, Rechte, Credits) → Abbruch mit Fehler.
+ *  Andere Fehler zählen als failed, der Rest läuft weiter. Bereits gecachte Texte kosten nichts → jederzeit fortsetzbar.
+ *  Ergebnis: {done, failed, total} */
+export async function preload(markups, onProgress, signal, par = 3) {
   const c = await getTts();
   if (!ready(c)) throw new Error('Key oder Stimme fehlt.');
   const texts = [...new Set(markups.map(spoken).filter(Boolean))];
-  let done = 0;
-  for (const t of texts) {
-    if (signal?.aborted) break;
-    if (!(await get('audio', await keyOf(c, t)))) await audioFor(t);
-    onProgress?.(++done, texts.length);
+  let i = 0, done = 0, failed = 0, fatal = null;
+  async function one(t) {
+    for (let tries = 0; ; tries++) {
+      try { if (!(await get('audio', await keyOf(c, t)))) await audioFor(t); return true; }
+      catch (e) {
+        if (e.status === 401 || e.status === 403) { fatal = e; return false; }
+        if (!navigator.onLine) { fatal = new Error('Keine Internetverbindung'); return false; }
+        const retry = e.status === 429 || e.status >= 500 || !e.status;
+        if (!retry || tries >= 4 || signal?.aborted) { console.warn('Vorladen:', t, e); return false; }
+        await wait(2000 * 2 ** tries);
+      }
+    }
   }
-  return done;
+  async function worker() {
+    while (!fatal && !signal?.aborted && i < texts.length) {
+      const t = texts[i++];
+      if (!(await one(t))) failed++;
+      onProgress?.(++done, texts.length, failed);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.max(1, par) }, worker));
+  if (fatal) throw fatal;
+  return { done, failed, total: texts.length };
 }
 
 export async function cacheStats() {
