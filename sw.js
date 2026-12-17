@@ -39,9 +39,24 @@ self.addEventListener('message', (e) => {
   if (e.data === 'SKIP_WAITING') self.skipWaiting();
 });
 
+// config.js trägt die Version → immer zuerst frisch vom Netz (max. 3 s), sonst aus dem Cache.
+// Sonst sähe die App nie eine neue Version und registrierte nie den neuen Service Worker.
+async function networkFirst(r) {
+  try {
+    const res = await Promise.race([
+      fetch(r, { cache: 'no-store' }),
+      new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 3000)),
+    ]);
+    if (res.ok) return res;
+  } catch {}
+  return (await caches.match(r, { ignoreSearch: true })) || Response.error();
+}
+
 self.addEventListener('fetch', (e) => {
   const r = e.request;
-  if (r.method !== 'GET' || new URL(r.url).origin !== self.location.origin) return;
+  const url = new URL(r.url);
+  if (r.method !== 'GET' || url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/config.js')) { e.respondWith(networkFirst(r)); return; }
   e.respondWith((async () => {
     const hit = await caches.match(r);
     if (hit) return hit;

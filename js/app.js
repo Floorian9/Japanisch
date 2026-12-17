@@ -63,6 +63,10 @@ async function registerSW() {
       if (w.state === 'installed' && navigator.serviceWorker.controller) offer(w);
     });
   });
+  // Beim Zurückkehren in die App nach Updates suchen (installierte PWAs werden selten neu „navigiert“).
+  const check = () => { if (!document.hidden) reg.update().catch(() => {}); };
+  document.addEventListener('visibilitychange', check);
+  setInterval(check, 60 * 60000);
   let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (reloaded) return;
